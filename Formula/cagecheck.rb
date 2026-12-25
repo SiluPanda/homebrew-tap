@@ -1,26 +1,26 @@
 class Cagecheck < Formula
   desc "Non-destructive escape and secret-leak probes for coding-agent sandboxes"
   homepage "https://github.com/SiluPanda/cagecheck"
-  version "0.1.0"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/SiluPanda/cagecheck/releases/download/v#{version}/cagecheck_v#{version}_darwin_arm64.tar.gz"
-      sha256 "ee647a444e45f43c5b6179275221d20cf327218dadb4c222ef1c2d300345453a"
+      sha256 "c0e5f1f26b5fa29fd2896f44fcee2a4204e0572729681b4303b8ec47c4f4f62d"
     else
       url "https://github.com/SiluPanda/cagecheck/releases/download/v#{version}/cagecheck_v#{version}_darwin_amd64.tar.gz"
-      sha256 "fd769b5d08743181ca8c9aaf4894fb0e02796ac255482db68c742f0809d2beb4"
+      sha256 "28fe96e5452b645d4456991affabd9c8dd0cd4562060921d52e3d8f667deaf45"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/SiluPanda/cagecheck/releases/download/v#{version}/cagecheck_v#{version}_linux_arm64.tar.gz"
-      sha256 "de596f32f2ee0ff6eb9b9d7d9a133f0bb80d3e5e757cb9727f7b18ebea8d47b7"
+      sha256 "a71fdae4e864b07a5317d9bec5460e19bfe9f73486ea4a703b007861fc21cc2d"
     else
       url "https://github.com/SiluPanda/cagecheck/releases/download/v#{version}/cagecheck_v#{version}_linux_amd64.tar.gz"
-      sha256 "dc05afabf9f107692f9c5e86f9bea00213c6b683f625c08500e434eee49c57ac"
+      sha256 "dd50c04e6ca64ccf7e37c8e02d51e3243d7d6c36ca445801729040410b6027ec"
     end
   end
 
