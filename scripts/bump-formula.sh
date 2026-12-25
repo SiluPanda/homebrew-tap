@@ -4,6 +4,7 @@
 # Usage:
 #   ./scripts/bump-formula.sh testguard v0.2.0
 #   ./scripts/bump-formula.sh cagecheck v0.2.0
+#   ./scripts/bump-formula.sh cacheburn v0.1.0
 #   ./scripts/bump-formula.sh servecheck v0.2.0
 #   ./scripts/bump-formula.sh deskmage v0.2.0
 #
@@ -13,7 +14,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-  echo "Usage: $0 <testguard|cagecheck|servecheck|deskmage> <tag>" >&2
+  echo "Usage: $0 <testguard|cagecheck|cacheburn|servecheck|deskmage> <tag>" >&2
   echo "Example: $0 testguard v0.2.0" >&2
   exit 2
 fi
@@ -123,14 +124,14 @@ PY
 }
 
 case "$TOOL" in
-  testguard|cagecheck|servecheck)
+  testguard|cagecheck|cacheburn|servecheck)
     update_go_formula "$TOOL"
     ;;
   deskmage)
     update_deskmage_cask
     ;;
   *)
-    echo "error: unsupported tool '${TOOL}' (expected testguard, cagecheck, servecheck, or deskmage)" >&2
+    echo "error: unsupported tool '${TOOL}' (expected testguard, cagecheck, cacheburn, servecheck, or deskmage)" >&2
     exit 2
     ;;
 esac
